@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class Employee {
+        constructor(name, position, salary) {
+            this.name = name;
+            this.position = position;
+            this.salary = salary;
+            }
+        }
+        
+        class EmpTable {
+            constructor(employees) {
+                this.employees = employees;
+            }
+        
+            getHtml() {
+                let html = "<table border='1' cellpadding='6'>";
+                
+                html += "<tr><th>Ім'я</th><th>Посада</th><th>Зарплата</th></tr>";
+                
+                for (let emp of this.employees) {
+                    html += `
+                        <tr>
+                            <td>${emp.name}</td>
+                            <td>${emp.position}</td>
+                            <td>${emp.salary}</td>
+                        </tr>`;
+                }
+            
+                html += "</table>";
+                return html;
+            }
+        }
+
+        let employees = [
+            new Employee("Олізарович Михайло", "DevOps", 30000),
+            new Employee("Іван Іванов", "Касир", 15000),
+            new Employee("Петро Петренко", "Менеджер", 20000)
+        ];
+
+        let table = new EmpTable(employees);
+        document.body.innerHTML += table.getHtml();
+    </script>
+</body>
+</html>

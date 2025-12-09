@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class Marker {
+        constructor(color, ink) {
+            this.color = color;
+            this.ink = ink;
+        }
+
+        print(text) {
+            let result = "";
+            for (let char of text) {
+                if (char !== " " && this.ink <= 0) break;
+
+                result += char;
+
+                if (char !== " ") this.ink -= 0.5;
+            }
+
+            const p = document.createElement("p");
+            p.style.color = this.color;
+            p.textContent = result;
+            document.body.appendChild(p);
+            }
+        }
+        
+        class RefillableMarker extends Marker {
+            refill() {
+                this.ink = 100;
+                console.log("Маркер заправлено до 100%");
+            }
+        }
+
+        let marker = new Marker("blue", 10);
+        marker.print("Hello World, this is marker!");
+
+        let refillMarker = new RefillableMarker("red", 3);
+        refillMarker.print("Refillable marker test!");
+        refillMarker.refill();
+        refillMarker.print("After refill printing...");
+    </script>
+</body>
+</html>
